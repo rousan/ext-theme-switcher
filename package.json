@@ -1,0 +1,78 @@
+{
+  "name": "ext-theme-switcher",
+  "displayName": "System Theme Switcher",
+  "description": "Automatically keeps the editor color theme in sync with the OS (macOS) light/dark appearance, switching live when the system appearance changes.",
+  "version": "0.0.1",
+  "publisher": "rousan",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rousan/ext-theme-switcher.git"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Themes",
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "systemThemeSwitcher.syncNow",
+        "title": "System Theme Switcher: Sync Theme With System Now"
+      },
+      {
+        "command": "systemThemeSwitcher.toggleEnabled",
+        "title": "System Theme Switcher: Toggle Automatic Sync"
+      }
+    ],
+    "configuration": {
+      "title": "System Theme Switcher",
+      "properties": {
+        "systemThemeSwitcher.enabled": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Enable automatic syncing of the editor color theme with the OS appearance. When off, the extension makes no changes."
+        },
+        "systemThemeSwitcher.lightTheme": {
+          "type": "string",
+          "default": "Default Light Modern",
+          "markdownDescription": "Color theme to apply when the OS is in **light** appearance. Must match an installed theme's display name (the same value you would set in `#workbench.colorTheme#`)."
+        },
+        "systemThemeSwitcher.darkTheme": {
+          "type": "string",
+          "default": "Default Dark Modern",
+          "markdownDescription": "Color theme to apply when the OS is in **dark** appearance. Must match an installed theme's display name (the same value you would set in `#workbench.colorTheme#`)."
+        },
+        "systemThemeSwitcher.pollIntervalSeconds": {
+          "type": "number",
+          "default": 5,
+          "minimum": 1,
+          "markdownDescription": "How often (in seconds) to poll the OS for an appearance change. Used as a fallback and to catch changes the event watcher might miss."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "package": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --minify",
+    "build": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.75.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "esbuild": "^0.20.0",
+    "eslint": "^8.57.0",
+    "typescript": "^5.4.0"
+  }
+}
